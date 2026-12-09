@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { MarkSvg, PAPER } from "@/components/brand/mark-svg";
+import { INK, MarkSvg, PAPER } from "@/components/brand/mark-svg";
 
 export const runtime = "edge";
 export const size = { width: 180, height: 180 };
@@ -14,10 +14,10 @@ export default function AppleIcon() {
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        background: PAPER,
+        background: INK,
       }}
     >
-      <MarkSvg size={124} />
+      <MarkSvg size={124} stroke={PAPER} />
     </div>,
     { ...size },
   );

@@ -23,7 +23,7 @@ export default function Error({ reset }: { error: Error; reset: () => void }) {
       </div>
       <div className="flex justify-center">
         <div className="bg-tint flex size-[240px] items-center justify-center rounded-full md:size-[360px]">
-          <Mark size={150} bowl="oklch(85% 0.03 70)" className="md:size-[200px]" />
+          <Mark size={150} bowl="var(--color-rule)" className="md:size-[200px]" />
         </div>
       </div>
     </section>

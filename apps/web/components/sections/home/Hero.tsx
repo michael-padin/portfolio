@@ -34,7 +34,7 @@ export function Hero({
             See what I build
           </a>
         </div>
-        <p className="mt-5 text-[14px] text-[oklch(45%_0.02_50)]">{profile.heroAside}</p>
+        <p className="text-muted mt-5 text-[14px]">{profile.heroAside}</p>
       </div>
       {/* Until two systems have screenshots, the example dashboard stands in */}
       {shots.length >= 2 ? <HeroCollage shots={shots} phone={phone} /> : <SalonDashboard />}

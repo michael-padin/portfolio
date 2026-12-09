@@ -1,5 +1,5 @@
 import { ImageResponse } from "next/og";
-import { INK, MANGO, MarkSvg, PAPER } from "@/components/brand/mark-svg";
+import { INK, MarkSvg, PAPER } from "@/components/brand/mark-svg";
 
 export const runtime = "edge";
 export const alt = "Michael Padin: custom systems built around how your business runs";
@@ -53,7 +53,7 @@ export default async function OGImage() {
         <MarkSvg size={72} />
         <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
           <div style={{ display: "flex", fontSize: 28, fontWeight: 800, letterSpacing: "0.12em" }}>
-            MICHAEL PADIN <span style={{ color: MANGO, letterSpacing: 0, marginLeft: 10 }}>/</span>
+            MICHAEL PADIN <span style={{ letterSpacing: 0, marginLeft: 10 }}>/</span>
           </div>
           <div
             style={{
@@ -80,7 +80,7 @@ export default async function OGImage() {
         >
           {HEADLINE}
         </div>
-        <div style={{ marginTop: 28, fontSize: 28, fontWeight: 400, color: "#4c3f39" }}>{SUB}</div>
+        <div style={{ marginTop: 28, fontSize: 28, fontWeight: 400, color: "#404040" }}>{SUB}</div>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between" }}>
@@ -88,14 +88,14 @@ export default async function OGImage() {
           style={{
             fontFamily: "Fragment Mono",
             fontSize: 20,
-            borderBottom: `3px solid ${MANGO}`,
+            borderBottom: `3px solid ${INK}`,
             paddingBottom: 4,
           }}
         >
           michaelpadin.com
         </div>
         <div
-          style={{ display: "flex", width: 120, height: 14, borderRadius: 999, background: MANGO }}
+          style={{ display: "flex", width: 120, height: 14, borderRadius: 999, background: INK }}
         />
       </div>
     </div>,

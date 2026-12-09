@@ -44,7 +44,7 @@ export function Navbar({ bookingUrl }: { bookingUrl?: string }) {
               href={href}
               aria-current={isActive(href) ? "page" : undefined}
               className={`border-b-2 py-1 transition-colors duration-200 ${
-                isActive(href) ? "border-mango" : "hover:border-mango border-transparent"
+                isActive(href) ? "border-ink" : "hover:border-rule border-transparent"
               }`}
             >
               {label}

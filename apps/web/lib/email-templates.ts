@@ -1,18 +1,17 @@
 /**
- * Email templates in the site's paper / ink / mango palette.
+ * Email templates in the site's black, white and grey palette.
  * Email clients ignore web fonts more often than not, so the stacks fall back
  * to system sans and mono.
  */
 
 const COLORS = {
-  paper: "#fbf6ee",
-  tint: "#f3ece0",
-  rule: "#ddd2c6",
-  ink: "#251a15",
-  body: "#4c3f39",
-  subtle: "#675b54",
-  mango: "#eb883b",
-  eyebrow: "#994a00",
+  paper: "#ffffff",
+  tint: "#f5f5f5",
+  rule: "#e5e5e5",
+  ink: "#0a0a0a",
+  body: "#404040",
+  subtle: "#525252",
+  eyebrow: "#525252",
 };
 
 const SANS =
@@ -36,11 +35,11 @@ function layout(content: string) {
 <body style="margin:0;padding:0;background:${COLORS.paper};font-family:${SANS};color:${COLORS.ink};-webkit-font-smoothing:antialiased">
   <div style="max-width:600px;margin:0 auto;padding:40px 24px">
     <div style="font-size:13px;font-weight:800;letter-spacing:0.12em;color:${COLORS.ink}">
-      MICHAEL PADIN <span style="color:${COLORS.mango};letter-spacing:0">/</span>
+      MICHAEL PADIN <span style="letter-spacing:0">/</span>
     </div>
     ${content}
     <div style="margin-top:40px;padding-top:18px;border-top:1px solid ${COLORS.rule};font-size:13px;color:${COLORS.subtle};line-height:1.6">
-      <a href="https://michaelpadin.com" style="color:${COLORS.ink};text-decoration:none;font-weight:600;border-bottom:2px solid ${COLORS.mango}">michaelpadin.com</a>
+      <a href="https://michaelpadin.com" style="color:${COLORS.ink};text-decoration:none;font-weight:600;border-bottom:2px solid ${COLORS.ink}">michaelpadin.com</a>
       &nbsp;·&nbsp; Custom software, Cebu
     </div>
   </div>
@@ -64,7 +63,7 @@ function fieldRow(label: string, value: string) {
 }
 
 function link(href: string, text: string) {
-  return `<a href="${href}" style="color:${COLORS.ink};text-decoration:none;border-bottom:2px solid ${COLORS.mango}">${text}</a>`;
+  return `<a href="${href}" style="color:${COLORS.ink};text-decoration:none;border-bottom:2px solid ${COLORS.ink}">${text}</a>`;
 }
 
 // ── Notification email sent to Michael ────────────────────────
@@ -126,11 +125,12 @@ export function chatTranscript(data: {
   const bubbles = messages
     .map((m) => {
       const isUser = m.role === "user";
-      const bg = isUser ? COLORS.mango : "#ffffff";
+      const bg = isUser ? COLORS.ink : COLORS.tint;
+      const fg = isUser ? COLORS.paper : COLORS.ink;
       const align = isUser ? "right" : "left";
       const radius = isUser ? "18px 18px 6px 18px" : "18px 18px 18px 6px";
       return `<div style="text-align:${align};margin-bottom:10px">
-        <div style="display:inline-block;max-width:85%;background:${bg};color:${COLORS.ink};border-radius:${radius};padding:10px 14px;font-size:14px;line-height:1.5;text-align:left">${h(m.text).replace(/\n/g, "<br>")}</div>
+        <div style="display:inline-block;max-width:85%;background:${bg};color:${fg};border-radius:${radius};padding:10px 14px;font-size:14px;line-height:1.5;text-align:left">${h(m.text).replace(/\n/g, "<br>")}</div>
       </div>`;
     })
     .join("");

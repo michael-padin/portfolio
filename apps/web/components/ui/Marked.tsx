@@ -44,11 +44,14 @@ export function Marked({
   );
 }
 
-/** "**3 spots open** this quarter…" with the bold part mango-underlined. */
+/** "**3 spots open** this quarter…" as a green status badge. */
 export function AvailabilityLine({ text, className = "" }: { text: string; className?: string }) {
   return (
-    <p className={`text-body text-[14px] md:text-[15px] ${className}`}>
-      <Marked text={text} strongClassName="text-ink border-mango border-b-2 font-semibold" />
+    <p className={`badge badge-ok ${className}`}>
+      <span aria-hidden className="badge-dot" />
+      <span>
+        <Marked text={text} strongClassName="font-bold" />
+      </span>
     </p>
   );
 }

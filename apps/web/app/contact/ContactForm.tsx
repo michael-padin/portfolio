@@ -85,7 +85,7 @@ export function ContactForm({ email }: { email: string }) {
             setStatus("idle");
             loadTimeRef.current = Date.now();
           }}
-          className="link-mango mt-3 cursor-pointer"
+          className="link-ink mt-3 cursor-pointer"
         >
           Send another message
         </button>
@@ -186,7 +186,7 @@ export function ContactForm({ email }: { email: string }) {
           </select>
           <span
             aria-hidden
-            className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-[oklch(58%_0.02_50)]"
+            className="text-subtle pointer-events-none absolute top-1/2 right-4 -translate-y-1/2"
           >
             ▾
           </span>
@@ -226,7 +226,7 @@ export function ContactForm({ email }: { email: string }) {
       {turnstileFailed && (
         <p className="text-subtle text-[13px]">
           The verification widget didn&apos;t load. If sending fails, email me at{" "}
-          <a href={`mailto:${email}`} className="link-mango">
+          <a href={`mailto:${email}`} className="link-ink">
             {email}
           </a>
           .
@@ -234,10 +234,7 @@ export function ContactForm({ email }: { email: string }) {
       )}
 
       {status === "error" && (
-        <p
-          role="alert"
-          className="rounded-[14px] bg-[oklch(95%_0.04_40)] px-4 py-3 text-[14px] text-[oklch(42%_0.14_35)]"
-        >
+        <p role="alert" className="bg-bad-bg text-bad-fg rounded-[14px] px-4 py-3 text-[14px]">
           {errorMsg}
         </p>
       )}

@@ -7,8 +7,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "Booking, ordering, inventory and staff systems for local businesses in Cebu.",
     start_url: "/",
     display: "standalone",
-    background_color: "#fbf6ee",
-    theme_color: "#fbf6ee",
+    background_color: "#ffffff",
+    theme_color: "#0a0a0a",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
   };
 }

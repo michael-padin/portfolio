@@ -46,7 +46,7 @@ export default async function AboutPage() {
           {profile.aboutIntro.map((para, i) => (
             <p
               key={i}
-              className={`max-w-[46ch] text-[17px] leading-[1.6] text-[oklch(32%_0.02_50)] md:text-[20px] ${i === 0 ? "mt-5 md:mt-6" : "mt-4"}`}
+              className={`text-body max-w-[46ch] text-[17px] leading-[1.6] md:text-[20px] ${i === 0 ? "mt-5 md:mt-6" : "mt-4"}`}
             >
               {para}
             </p>
@@ -84,9 +84,7 @@ export default async function AboutPage() {
                   key={w.title}
                   className="border-ink grid grid-cols-[36px_1fr] gap-3 border-t-[1.5px] py-6 md:grid-cols-[48px_1fr] md:gap-4 md:py-7"
                 >
-                  <span className="font-heading text-mango-deep text-[24px] md:text-[28px]">
-                    {i + 1}
-                  </span>
+                  <span className="font-heading text-ink text-[24px] md:text-[28px]">{i + 1}</span>
                   <div>
                     <h3 className="text-[20px] leading-[1.2] md:text-[24px]">{w.title}</h3>
                     <p className="text-muted mt-2 max-w-[44ch] text-[15px] leading-[1.55] md:text-[16px]">
@@ -110,9 +108,7 @@ export default async function AboutPage() {
             >
               <span className="text-muted font-mono text-[13px] md:pt-1">
                 {exp.period}
-                {exp.current && (
-                  <span className="font-semibold text-[oklch(50%_0.13_160)]"> · now</span>
-                )}
+                {exp.current && <span className="text-ok-fg font-semibold"> · now</span>}
               </span>
               <div>
                 <h3 className="text-[22px] md:text-[24px]">{exp.company}</h3>

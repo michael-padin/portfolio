@@ -15,7 +15,7 @@ export function BookButton({
 }: {
   bookingUrl?: string;
   email: string;
-  variant?: "primary" | "dark";
+  variant?: "primary" | "dark" | "light";
   className?: string;
   track?: string;
   children?: React.ReactNode;

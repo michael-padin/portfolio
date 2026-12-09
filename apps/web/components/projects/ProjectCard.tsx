@@ -51,7 +51,7 @@ export function ProjectVisual({
   }
 
   return (
-    <Stage tone={project.tone} className={frame}>
+    <Stage className={frame}>
       <BrowserWindow
         image={cover}
         sizes={sizes}
@@ -90,8 +90,16 @@ export function ProjectCard({
       className="group flex flex-col gap-3 md:gap-3.5"
     >
       <ProjectVisual project={project} cover={cover} sizes="(min-width: 768px) 584px, 100vw" />
-      <span className="text-eyebrow text-[12px] font-semibold md:text-[13px]">{tag}</span>
-      <h3 className="text-[22px] leading-[1.15] tracking-[-0.01em] transition-colors duration-200 group-hover:text-[oklch(55%_0.15_55)] md:text-[28px] md:leading-[1.12]">
+      <div className="flex flex-wrap items-center gap-2">
+        {project.liveUrl && (
+          <span className="badge badge-ok px-2.5 py-1 text-[12px]">
+            <span aria-hidden className="badge-dot size-1.5" />
+            Live
+          </span>
+        )}
+        <span className="text-eyebrow text-[12px] font-semibold md:text-[13px]">{tag}</span>
+      </div>
+      <h3 className="text-[22px] leading-[1.15] tracking-[-0.01em] md:text-[28px] md:leading-[1.12]">
         {project.headline ?? project.title}
       </h3>
       <p className="text-muted max-w-[50ch] text-[14px] leading-[1.55] md:text-[15px]">

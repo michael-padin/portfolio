@@ -148,7 +148,7 @@ export default async function ProjectPage({ params }: Props) {
                   href={project.liveUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-mango"
+                  className="link-ink"
                 >
                   Visit the live site
                 </a>
@@ -158,7 +158,7 @@ export default async function ProjectPage({ params }: Props) {
                   href={project.githubUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="link-mango"
+                  className="link-ink"
                 >
                   Source code
                 </a>
@@ -182,7 +182,7 @@ export default async function ProjectPage({ params }: Props) {
       {problem && (
         <section className="container-page grid gap-3 pt-10 md:grid-cols-[1fr_2fr] md:gap-14 md:pt-24">
           <h2 className="text-[26px] leading-[1.1] md:text-[36px]">The problem</h2>
-          <p className="max-w-[58ch] text-[16px] leading-[1.6] text-[oklch(32%_0.02_50)] md:text-[20px]">
+          <p className="text-body max-w-[58ch] text-[16px] leading-[1.6] md:text-[20px]">
             {problem}
           </p>
         </section>
@@ -198,9 +198,7 @@ export default async function ProjectPage({ params }: Props) {
                   key={h.title}
                   className="border-rule grid grid-cols-[32px_1fr] gap-3 border-t py-4 md:grid-cols-[48px_1fr] md:gap-5 md:border-t-0 md:border-b md:py-6"
                 >
-                  <span className="font-heading text-mango-deep text-[20px] md:text-[28px]">
-                    {i + 1}
-                  </span>
+                  <span className="font-heading text-ink text-[20px] md:text-[28px]">{i + 1}</span>
                   <div>
                     <h3 className="font-sans text-[16px] font-semibold md:text-[20px]">
                       {h.title}
@@ -242,7 +240,6 @@ export default async function ProjectPage({ params }: Props) {
                     className="group block"
                   >
                     <Stage
-                      tone={project.tone}
                       className={`rounded-[16px] md:rounded-[20px] ${wide ? "p-3 sm:p-6 md:px-16 md:pt-14 md:pb-0" : "p-3 sm:p-5 md:p-7"}`}
                     >
                       <BrowserWindow
@@ -261,7 +258,7 @@ export default async function ProjectPage({ params }: Props) {
                   </a>
                   {img.caption && (
                     <figcaption className="text-muted mt-3 flex gap-3 text-[14px] leading-normal md:mt-4 md:text-[15px]">
-                      <span className="font-heading text-mango-deep tabular-nums">
+                      <span className="font-heading text-ink tabular-nums">
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       <span>{img.caption}</span>
@@ -280,7 +277,7 @@ export default async function ProjectPage({ params }: Props) {
           <dl className="grid grid-cols-2 gap-6 md:grid-cols-3">
             {project.results.map((r) => (
               <div key={r.metric}>
-                <dd className="font-heading text-mango-deep text-[36px] leading-none tabular-nums md:text-[44px]">
+                <dd className="font-heading text-ink text-[36px] leading-none tabular-nums md:text-[44px]">
                   {r.value}
                 </dd>
                 <dt className="text-muted mt-2 text-[14px]">{r.metric}</dt>
@@ -297,7 +294,7 @@ export default async function ProjectPage({ params }: Props) {
               What this means for a Cebu business
             </h2>
             <div>
-              <p className="max-w-[56ch] text-[16px] leading-[1.6] text-[oklch(88%_0.02_70)] md:text-[18px]">
+              <p className="text-dark-muted max-w-[56ch] text-[16px] leading-[1.6] md:text-[18px]">
                 {project.localAngle.text}
               </p>
               {(project.localAngle.chips?.length ?? 0) > 0 && (
@@ -323,7 +320,7 @@ export default async function ProjectPage({ params }: Props) {
             <span className="text-muted text-[14px]">Next case study</span>
             <Link
               href={`/projects/${next.slug.current}`}
-              className="font-heading text-right text-[22px] transition-colors duration-200 hover:text-[oklch(55%_0.15_55)] md:text-[28px]"
+              className="font-heading hover:text-muted text-right text-[22px] transition-colors duration-200 md:text-[28px]"
             >
               {next.title}
             </Link>

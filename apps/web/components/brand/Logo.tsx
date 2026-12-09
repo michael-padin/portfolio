@@ -1,11 +1,11 @@
 /**
  * The mp ligature: the m's last stroke drops down to become the p,
- * and the bowl is mango. Geometry matches assets/mp-mark.svg.
+ * Geometry matches assets/mp-mark.svg.
  */
 export function Mark({
   size = 34,
   stroke = "var(--color-ink)",
-  bowl = "var(--color-mango)",
+  bowl,
   className,
   title,
 }: {
@@ -32,7 +32,7 @@ export function Mark({
         strokeWidth="9"
       />
       <rect x="46" y="40" width="9" height="38" fill={stroke} />
-      <circle cx="63" cy="35" r="12.5" stroke={bowl} strokeWidth="9" />
+      <circle cx="63" cy="35" r="12.5" stroke={bowl ?? stroke} strokeWidth="9" />
     </svg>
   );
 }
@@ -55,7 +55,7 @@ export function Lockup({
         <span
           className={`leading-none font-extrabold tracking-[0.12em] whitespace-nowrap ${compact ? "text-[12px]" : "text-[15px]"}`}
         >
-          MICHAEL PADIN <span className="text-mango tracking-normal">/</span>
+          MICHAEL PADIN <span className="tracking-normal">/</span>
         </span>
         {tagline && (
           <span

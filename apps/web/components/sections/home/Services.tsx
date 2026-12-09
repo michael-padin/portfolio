@@ -21,7 +21,7 @@ export function Services({ profile }: { profile: Profile }) {
                 Typical ranges, so our first call skips the awkward “hmm, depends.” You get a fixed
                 quote before any work starts, paid in 3 milestones.
               </p>
-              <p className="mt-3.5 max-w-[30ch] text-[14px] leading-normal text-[oklch(45%_0.02_50)]">
+              <p className="text-muted mt-3.5 max-w-[30ch] text-[14px] leading-normal">
                 What moves the price: number of users, online payments, branches and integrations.
               </p>
             </>
@@ -51,13 +51,13 @@ export function Services({ profile }: { profile: Profile }) {
                     : "md:grid-cols-[44px_1fr]"
                 }`}
               >
-                <span className="font-heading text-mango-deep hidden text-[26px] md:block">
+                <span className="font-heading text-ink hidden text-[26px] md:block">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <div>
                   <div className="flex items-baseline gap-2.5">
                     <h3 className="text-[19px] leading-[1.2] md:text-[23px]">{s.name}</h3>
-                    <span className="hidden font-mono text-[11px] text-[oklch(50%_0.02_50)] uppercase md:inline">
+                    <span className="bg-tint border-rule text-muted hidden rounded-[6px] border px-2 py-0.5 font-mono text-[11px] uppercase md:inline">
                       {s.kind}
                     </span>
                   </div>
@@ -78,7 +78,7 @@ export function Services({ profile }: { profile: Profile }) {
           </ol>
 
           {showPrices ? (
-            <p className="mt-3.5 text-[13px] text-[oklch(45%_0.02_50)] md:hidden">
+            <p className="text-muted mt-3.5 text-[13px] md:hidden">
               Typical ranges. Fixed quote, paid in 3 milestones.
             </p>
           ) : (
@@ -98,7 +98,7 @@ export function Services({ profile }: { profile: Profile }) {
 }
 
 function QuoteLink({ href, className }: { href: string; className: string }) {
-  const cls = `link-mango inline-flex ${className}`;
+  const cls = `link-ink inline-flex ${className}`;
   return href.startsWith("/") ? (
     <Link href={href} className={cls}>
       Get a free quote

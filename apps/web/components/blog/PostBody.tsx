@@ -14,16 +14,14 @@ function ComparisonTable({ value }: { value: Comparison }) {
     <div className="border-rule overflow-hidden rounded-[18px] border text-[15px] leading-normal md:text-[16px]">
       <div className="bg-ink text-paper grid grid-cols-2 font-semibold">
         <span className="px-3.5 py-3 md:px-[18px] md:py-3.5">{value.leftTitle}</span>
-        <span className="bg-mango text-ink px-3.5 py-3 md:px-[18px] md:py-3.5">
+        <span className="bg-ink text-paper px-3.5 py-3 md:px-[18px] md:py-3.5">
           {value.rightTitle}
         </span>
       </div>
       {value.rows?.map((r) => (
         <div key={r._key} className="border-rule grid grid-cols-2 border-t">
           <span className="px-3.5 py-3 md:px-[18px] md:py-3.5">{r.left}</span>
-          <span className="bg-[oklch(97%_0.02_70)] px-3.5 py-3 md:px-[18px] md:py-3.5">
-            {r.right}
-          </span>
+          <span className="bg-tint px-3.5 py-3 md:px-[18px] md:py-3.5">{r.right}</span>
         </div>
       ))}
     </div>
