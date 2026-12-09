@@ -71,7 +71,7 @@ export function ChatBot({ bookingUrl }: { bookingUrl?: string }) {
           data-track="open-chat"
           className="bg-ink text-paper shadow-float hover:bg-ink-hover fixed right-4 bottom-4 z-50 flex items-center gap-2.5 rounded-full py-[11px] pr-5 pl-3 text-[15px] font-semibold transition-colors duration-200 md:right-7 md:bottom-7 md:py-[13px] md:pl-3.5"
         >
-          <span aria-hidden className="bg-mango size-[26px] rounded-full" />
+          <span aria-hidden className="bg-paper size-[26px] rounded-full" />
           Ask me anything
         </button>
       )}
@@ -80,16 +80,16 @@ export function ChatBot({ bookingUrl }: { bookingUrl?: string }) {
         <div
           role="dialog"
           aria-label="Chat with Michael's assistant"
-          className="bg-paper fixed right-3 bottom-3 left-3 z-50 flex max-h-[min(640px,calc(100dvh-24px))] flex-col overflow-hidden rounded-[24px] shadow-[0_20px_50px_oklch(30%_0.03_50/0.25)] sm:left-auto sm:w-[380px] md:right-7 md:bottom-7"
+          className="bg-paper fixed right-3 bottom-3 left-3 z-50 flex max-h-[min(640px,calc(100dvh-24px))] flex-col overflow-hidden rounded-[24px] shadow-[0_20px_50px_rgb(0_0_0/0.25)] sm:left-auto sm:w-[380px] md:right-7 md:bottom-7"
         >
           <div className="bg-ink text-paper flex items-center gap-3 px-[18px] py-4">
-            <div className="bg-mango flex size-10 shrink-0 items-center justify-center rounded-full">
-              <Mark size={26} bowl="var(--color-paper)" />
+            <div className="bg-paper flex size-10 shrink-0 items-center justify-center rounded-full">
+              <Mark size={26} />
             </div>
             <div className="min-w-0 flex-1">
               <div className="font-heading text-[17px]">Michael&apos;s assistant</div>
               <div className="flex items-center gap-1.5 text-[12px] opacity-80">
-                <span aria-hidden className="size-1.5 rounded-full bg-[oklch(75%_0.13_160)]" />
+                <span aria-hidden className="bg-ok-dot size-1.5 rounded-full" />
                 Online · Michael follows up personally
               </div>
             </div>
@@ -104,7 +104,7 @@ export function ChatBot({ bookingUrl }: { bookingUrl?: string }) {
           </div>
 
           <div className="flex min-h-[300px] flex-1 flex-col gap-3 overflow-y-auto p-[18px]">
-            <div className={`${bubble} self-start rounded-[18px_18px_18px_6px] bg-white`}>
+            <div className={`${bubble} bg-tint self-start rounded-[18px_18px_18px_6px]`}>
               Hi! I&apos;m Michael&apos;s assistant. Ask about what he builds, prices, timelines or
               availability.{" "}
               <span className="highlight">I don&apos;t drink coffee, so I&apos;m up 24/7.</span>
@@ -118,7 +118,7 @@ export function ChatBot({ bookingUrl }: { bookingUrl?: string }) {
                     type="button"
                     onClick={() => send(s)}
                     disabled={isBusy}
-                    className="hover:border-ink rounded-full border-[1.5px] border-[oklch(85%_0.03_60)] px-3 py-2 text-[13px] font-medium transition-colors duration-200 disabled:opacity-50"
+                    className="hover:border-ink border-rule rounded-full border-[1.5px] px-3 py-2 text-[13px] font-medium transition-colors duration-200 disabled:opacity-50"
                   >
                     {s}
                   </button>
@@ -132,14 +132,14 @@ export function ChatBot({ bookingUrl }: { bookingUrl?: string }) {
               return msg.role === "user" ? (
                 <div
                   key={msg.id}
-                  className={`${bubble} bg-mango self-end rounded-[18px_18px_6px_18px]`}
+                  className={`${bubble} bg-ink text-paper self-end rounded-[18px_18px_6px_18px]`}
                 >
                   {text}
                 </div>
               ) : (
                 <div
                   key={msg.id}
-                  className={`${bubble} self-start rounded-[18px_18px_18px_6px] bg-white`}
+                  className={`${bubble} bg-tint self-start rounded-[18px_18px_18px_6px]`}
                 >
                   {text}
                 </div>
@@ -169,7 +169,7 @@ export function ChatBot({ bookingUrl }: { bookingUrl?: string }) {
 
             {status === "submitted" && (
               <div
-                className="flex items-center gap-1 self-start rounded-[18px_18px_18px_6px] bg-white px-4 py-4"
+                className="bg-tint flex items-center gap-1 self-start rounded-[18px_18px_18px_6px] px-4 py-4"
                 aria-label="Assistant is typing"
               >
                 {[0, 150, 300].map((d) => (
@@ -185,7 +185,7 @@ export function ChatBot({ bookingUrl }: { bookingUrl?: string }) {
             {error && (
               <p
                 role="alert"
-                className="rounded-[14px] bg-[oklch(95%_0.04_40)] px-3.5 py-2.5 text-[13px] text-[oklch(42%_0.14_35)]"
+                className="bg-bad-bg text-bad-fg rounded-[14px] px-3.5 py-2.5 text-[13px]"
               >
                 {error.message || "Something went wrong. Try again in a moment."}
               </p>
@@ -199,7 +199,7 @@ export function ChatBot({ bookingUrl }: { bookingUrl?: string }) {
               e.preventDefault();
               send(input);
             }}
-            className="flex gap-2 border-t border-[oklch(90%_0.015_70)] p-3"
+            className="border-rule flex gap-2 border-t p-3"
           >
             <label htmlFor="chat-input" className="sr-only">
               Your question
@@ -212,7 +212,7 @@ export function ChatBot({ bookingUrl }: { bookingUrl?: string }) {
               onChange={(e) => setInput(e.target.value)}
               placeholder="Type your question…"
               maxLength={500}
-              className="placeholder:text-subtle min-w-0 flex-1 rounded-full bg-white px-4 py-3 text-[15px] outline-none focus-visible:outline-2 focus-visible:outline-offset-0"
+              className="placeholder:text-muted bg-tint min-w-0 flex-1 rounded-full px-4 py-3 text-[15px] outline-none focus-visible:outline-2 focus-visible:outline-offset-0"
             />
             <button
               type="submit"

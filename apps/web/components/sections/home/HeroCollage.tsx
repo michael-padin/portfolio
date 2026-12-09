@@ -9,14 +9,6 @@ export type CollageShot = {
   image: StaticImage;
 };
 
-const DOT: Record<ProjectTone, string> = {
-  rose: "bg-[oklch(70%_0.12_32)]",
-  clay: "bg-[oklch(50%_0.08_45)]",
-  sky: "bg-[oklch(62%_0.11_235)]",
-  mint: "bg-[oklch(64%_0.11_165)]",
-  tint: "bg-mango",
-};
-
 // Three overlapping windows, back to front. Percentages keep the arrangement
 // intact as the column narrows.
 const SLOTS = [
@@ -49,8 +41,8 @@ export function HeroCollage({
               priority={i === 0}
               className="transition-transform duration-500 ease-[cubic-bezier(0.25,1,0.5,1)] group-hover:-translate-y-1.5"
             />
-            <span className="bg-ink text-paper absolute -top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap shadow-[0_6px_16px_-6px_oklch(25%_0.03_50/0.5)] md:left-4 md:text-[12px]">
-              <span aria-hidden className={`size-1.5 rounded-full ${DOT[shot.tone ?? "tint"]}`} />
+            <span className="bg-ink text-paper absolute -top-3 left-3 inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold whitespace-nowrap shadow-[0_6px_16px_-6px_rgb(0_0_0/0.5)] md:left-4 md:text-[12px]">
+              <span aria-hidden className="bg-paper size-1.5 rounded-full" />
               {shot.label}
             </span>
           </Link>

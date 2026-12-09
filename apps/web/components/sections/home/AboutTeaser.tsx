@@ -29,7 +29,7 @@ export function AboutTeaser({ profile }: { profile: Profile }) {
         <h2 className="text-[26px] leading-[1.15] tracking-[-0.015em] md:text-[40px] md:leading-[1.1]">
           A local developer you can meet over coffee.
         </h2>
-        <p className="mt-3 max-w-[58ch] text-[15px] leading-[1.55] text-[oklch(35%_0.02_50)] md:mt-[18px] md:text-[18px] md:leading-[1.6]">
+        <p className="text-body mt-3 max-w-[58ch] text-[15px] leading-[1.55] md:mt-[18px] md:text-[18px] md:leading-[1.6]">
           I&apos;m Michael. For the last three years I&apos;ve built production systems for
           companies in Australia and the US. Now I build the same kind of software for businesses
           here in Cebu. You deal with me directly, from the first call to launch day and after.

@@ -48,7 +48,7 @@ export async function Footer() {
           <Column title="Contact" links={contact} />
           <Column title="Elsewhere" links={elsewhere} />
         </div>
-        <div className="mt-10 flex flex-col gap-2 border-t border-[oklch(35%_0.02_50)] pt-5 text-[13px] text-[oklch(70%_0.02_70)] sm:flex-row sm:justify-between md:mt-12">
+        <div className="border-dark-rule text-dark-muted mt-10 flex flex-col gap-2 border-t pt-5 text-[13px] sm:flex-row sm:justify-between md:mt-12">
           <span>© {year} Michael Padin · Cebu, Philippines</span>
           <span>Built with Next.js, Sanity and Cloudflare</span>
         </div>
@@ -61,7 +61,7 @@ function Column({ title, links }: { title: string; links: FooterLink[] }) {
   if (links.length === 0) return null;
   return (
     <div className="flex min-w-0 flex-col gap-2.5">
-      <span className="font-mono text-[11px] tracking-[0.08em] text-[oklch(70%_0.02_70)] uppercase">
+      <span className="text-dark-muted font-mono text-[11px] tracking-[0.08em] uppercase">
         {title}
       </span>
       {links.map((l) =>
@@ -70,7 +70,7 @@ function Column({ title, links }: { title: string; links: FooterLink[] }) {
             key={l.href}
             href={l.href}
             {...(l.external && { target: "_blank", rel: "noopener noreferrer" })}
-            className="hover:text-mango py-0.5 text-[15px] break-words text-[oklch(92%_0.01_80)] transition-colors duration-200"
+            className="py-0.5 text-[15px] break-words text-[#e5e5e5] transition-colors duration-200 hover:text-white"
           >
             {l.label}
           </a>
@@ -78,7 +78,7 @@ function Column({ title, links }: { title: string; links: FooterLink[] }) {
           <Link
             key={l.href}
             href={l.href}
-            className="hover:text-mango py-0.5 text-[15px] text-[oklch(92%_0.01_80)] transition-colors duration-200"
+            className="py-0.5 text-[15px] text-[#e5e5e5] transition-colors duration-200 hover:text-white"
           >
             {l.label}
           </Link>

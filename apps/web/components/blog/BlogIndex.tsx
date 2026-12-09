@@ -72,7 +72,7 @@ export function BlogIndex({ posts }: { posts: BlogItem[] }) {
               )}
             </div>
             <span className="text-eyebrow text-[13px] font-semibold">{meta(featured)}</span>
-            <h2 className="text-[30px] leading-[1.08] tracking-[-0.015em] transition-colors duration-200 group-hover:text-[oklch(55%_0.15_55)] md:text-[40px]">
+            <h2 className="group-hover:text-muted text-[30px] leading-[1.08] tracking-[-0.015em] transition-colors duration-200 md:text-[40px]">
               {featured.title}
             </h2>
             <p className="text-muted max-w-[50ch] text-[16px] leading-[1.55] md:text-[17px]">

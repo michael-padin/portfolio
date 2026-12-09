@@ -2,14 +2,13 @@
  * The mark as a plain <svg> element for next/og ImageResponse (Satori),
  * which can't read CSS variables. Colours are the token hex values.
  */
-export const INK = "#251a15";
-export const PAPER = "#fbf6ee";
-export const MANGO = "#eb883b";
+export const INK = "#0a0a0a";
+export const PAPER = "#ffffff";
 
 export function MarkSvg({
   size,
   stroke = INK,
-  bowl = MANGO,
+  bowl = stroke,
 }: {
   size: number;
   stroke?: string;

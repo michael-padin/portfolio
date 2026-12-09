@@ -19,32 +19,48 @@
 
 /* ── Design tokens ───────────────────────────────── */
 @theme {
-  --color-ink: oklch(23% 0.02 50);
-  --color-ink-hover: oklch(35% 0.03 50);
-  --color-paper: oklch(97.6% 0.012 80);
-  --color-tint: oklch(94.5% 0.018 80);
-  --color-mango: oklch(72% 0.15 55);
-  --color-mango-hover: oklch(76% 0.15 55);
-  --color-mango-deep: oklch(60% 0.15 55);
-  --color-eyebrow: oklch(50% 0.13 55);
-  --color-highlighter: oklch(87% 0.11 80);
-  --color-body: oklch(38% 0.02 50);
-  --color-muted: oklch(40% 0.02 50);
-  --color-subtle: oklch(48% 0.02 50);
-  --color-rule: oklch(87% 0.02 70);
-  --color-dark-muted: oklch(82% 0.02 70);
-  --color-dark-rule: oklch(40% 0.03 50);
-  --color-dark-accent: oklch(82% 0.12 65);
-  --color-peach: oklch(88% 0.08 55);
-  --color-sky: oklch(88% 0.08 200);
-  --color-mint: oklch(88% 0.08 160);
+  --color-ink: #0a0a0a;
+  --color-ink-hover: #262626;
+  --color-paper: #ffffff;
+  --color-tint: #f5f5f5;
+  --color-wash: #fafafa;
+  --color-mango: #0a0a0a;
+  --color-mango-hover: #262626;
+  --color-mango-deep: #0a0a0a;
+  --color-eyebrow: #525252;
+  --color-highlighter: #e5e5e5;
+  --color-body: #404040;
+  --color-muted: #525252;
+  --color-subtle: #737373;
+  --color-rule: #e5e5e5;
+  --color-dark-muted: #a3a3a3;
+  --color-dark-rule: #262626;
+  --color-dark-accent: #ffffff;
+  --color-peach: #f5f5f5;
+  --color-sky: #f5f5f5;
+  --color-mint: #f5f5f5;
 
-  /* Screenshot stages: one soft tone per project, matched to its own brand */
-  --color-stage-rose: oklch(90.5% 0.035 32);
-  --color-stage-clay: oklch(88.5% 0.032 58);
-  --color-stage-sky: oklch(91% 0.028 225);
-  --color-stage-mint: oklch(91% 0.032 165);
-  --color-stage-tint: oklch(93% 0.02 80);
+  /* Screenshot stages: one neutral stage for every project */
+  --color-stage-rose: #f5f5f5;
+  --color-stage-clay: #f5f5f5;
+  --color-stage-sky: #f5f5f5;
+  --color-stage-mint: #f5f5f5;
+  --color-stage-tint: #f5f5f5;
+
+  /* Status: the only colour on the site. Green good news, amber needs attention,
+     red a problem, blue information. */
+  --color-ok-bg: #dcfce7;
+  --color-ok-fg: #166534;
+  --color-ok-dot: #16a34a;
+  --color-warn-bg: #fef3c7;
+  --color-warn-fg: #92400e;
+  --color-warn-dot: #d97706;
+  --color-bad-bg: #fee2e2;
+  --color-bad-fg: #991b1b;
+  --color-bad-dot: #dc2626;
+  --color-info-bg: #dbeafe;
+  --color-info-fg: #1e40af;
+  --color-info-dot: #2563eb;
 
   /* Display sizes: desktop → mobile, fluid between */
   --text-h1: clamp(2.375rem, 1.55rem + 3.4vw, 4.25rem);
@@ -62,13 +78,13 @@
   --radius-card: 20px;
   --radius-panel: 28px;
 
-  --shadow-dashboard: 0 30px 60px -20px oklch(40% 0.05 60 / 0.3), 0 0 0 1px oklch(90% 0.015 70);
-  --shadow-form: 0 20px 50px -20px oklch(40% 0.05 60 / 0.25);
-  --shadow-float: 0 10px 30px oklch(30% 0.03 50 / 0.3);
+  --shadow-dashboard: 0 30px 60px -20px rgb(0 0 0 / 0.3), 0 0 0 1px #e5e5e5;
+  --shadow-form: 0 20px 50px -20px rgb(0 0 0 / 0.25);
+  --shadow-float: 0 10px 30px rgb(0 0 0 / 0.3);
   --shadow-window:
-    0 0 0 1px oklch(30% 0.02 50 / 0.08), 0 2px 4px -2px oklch(30% 0.03 50 / 0.12),
-    0 32px 64px -28px oklch(28% 0.05 45 / 0.42);
-  --shadow-phone: 0 28px 60px -20px oklch(25% 0.05 45 / 0.5);
+    0 0 0 1px rgb(0 0 0 / 0.08), 0 2px 4px -2px rgb(0 0 0 / 0.12),
+    0 32px 64px -28px rgb(0 0 0 / 0.42);
+  --shadow-phone: 0 28px 60px -20px rgb(0 0 0 / 0.5);
 }
 
 /* ── Utilities ───────────────────────────────────── */
@@ -108,11 +124,7 @@
 /* Striped placeholder for images the user hasn't supplied yet */
 @utility image-slot {
   background-color: var(--color-tint);
-  background-image: repeating-linear-gradient(
-    -45deg,
-    transparent 0 14px,
-    oklch(90% 0.02 75) 14px 15px
-  );
+  background-image: repeating-linear-gradient(-45deg, transparent 0 14px, #e5e5e5 14px 15px);
 }
 
 /* ── Buttons & links ─────────────────────────────── */
@@ -139,11 +151,11 @@
     opacity: 0.6;
   }
   .btn-primary {
-    background: var(--color-mango);
-    color: var(--color-ink);
+    background: var(--color-ink);
+    color: #fff;
   }
   .btn-primary:hover {
-    background: var(--color-mango-hover);
+    background: var(--color-ink-hover);
   }
   .btn-dark {
     background: var(--color-ink);
@@ -152,23 +164,30 @@
   .btn-dark:hover {
     background: var(--color-ink-hover);
   }
+  .btn-light {
+    background: #fff;
+    color: var(--color-ink);
+  }
+  .btn-light:hover {
+    background: var(--color-rule);
+  }
   .btn-outline {
     border: 1.5px solid var(--color-ink);
     background: transparent;
     color: var(--color-ink);
   }
   .btn-outline:hover {
-    background: oklch(93% 0.015 80);
+    background: var(--color-tint);
   }
 
-  .link-mango {
+  .link-ink {
     font-weight: 600;
-    border-bottom: 2px solid var(--color-mango);
+    border-bottom: 2px solid var(--color-ink);
     padding-bottom: 3px;
     transition: color 0.2s ease;
   }
-  .link-mango:hover {
-    color: var(--color-eyebrow);
+  .link-ink:hover {
+    color: var(--color-muted);
   }
 
   /* Pills used for filters and form choices */
@@ -207,6 +226,52 @@
     color: var(--color-muted);
   }
 
+  /* Status badges: the only colour on the site */
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+  }
+  .badge-dot {
+    width: 8px;
+    height: 8px;
+    flex-shrink: 0;
+    border-radius: 50%;
+  }
+  .badge-ok {
+    background: var(--color-ok-bg);
+    color: var(--color-ok-fg);
+  }
+  .badge-ok .badge-dot {
+    background: var(--color-ok-dot);
+  }
+  .badge-warn {
+    background: var(--color-warn-bg);
+    color: var(--color-warn-fg);
+  }
+  .badge-warn .badge-dot {
+    background: var(--color-warn-dot);
+  }
+  .badge-bad {
+    background: var(--color-bad-bg);
+    color: var(--color-bad-fg);
+  }
+  .badge-bad .badge-dot {
+    background: var(--color-bad-dot);
+  }
+  .badge-info {
+    background: var(--color-info-bg);
+    color: var(--color-info-fg);
+  }
+  .badge-info .badge-dot {
+    background: var(--color-info-dot);
+  }
+
   /* Form fields */
   .field {
     width: 100%;
@@ -222,12 +287,12 @@
       box-shadow 0.2s ease;
   }
   .field::placeholder {
-    color: oklch(58% 0.02 50);
+    color: var(--color-subtle);
   }
   .field:focus {
     outline: none;
     border-color: var(--color-ink);
-    box-shadow: 0 0 0 4px oklch(72% 0.15 55 / 0.25);
+    box-shadow: 0 0 0 4px rgb(0 0 0 / 0.08);
   }
 }
 
@@ -267,7 +332,7 @@
     color: inherit;
   }
   :focus-visible {
-    outline: 2px solid var(--color-mango);
+    outline: 2px solid var(--color-ink);
     outline-offset: 2px;
   }
   ::selection {
@@ -280,7 +345,7 @@
 .prose-post {
   font-size: 19px;
   line-height: 1.7;
-  color: oklch(30% 0.02 50);
+  color: #262626;
 }
 .prose-post > * + * {
   margin-top: 22px;
@@ -305,7 +370,7 @@
 .prose-post a {
   font-weight: 600;
   color: var(--color-ink);
-  border-bottom: 2px solid var(--color-mango);
+  border-bottom: 2px solid var(--color-ink);
   padding-bottom: 1px;
 }
 .prose-post ul,
@@ -322,7 +387,7 @@
   margin-top: 8px;
 }
 .prose-post li::marker {
-  color: var(--color-mango-deep);
+  color: var(--color-subtle);
 }
 .prose-post blockquote {
   margin-block: 38px;

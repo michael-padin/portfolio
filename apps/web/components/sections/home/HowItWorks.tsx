@@ -9,7 +9,7 @@ export function HowItWorks({ steps }: { steps: Profile["steps"] }) {
       <ol className="border-ink grid gap-8 border-t-[1.5px] pt-6 md:auto-cols-fr md:grid-flow-col md:gap-10 md:pt-7">
         {steps.map((s, i) => (
           <li key={s.title} className="flex flex-col gap-2 md:gap-2.5">
-            <span className="font-heading text-mango-deep text-[32px] leading-none md:text-[40px]">
+            <span className="font-heading text-ink text-[32px] leading-none md:text-[40px]">
               {i + 1}
             </span>
             <h3 className="font-sans text-[19px] font-semibold md:text-[20px]">{s.title}</h3>

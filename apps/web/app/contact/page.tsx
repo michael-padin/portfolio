@@ -61,7 +61,7 @@ export default async function ContactPage() {
             </li>
           ))}
         </ul>
-        <AvailabilityLine text={profile.availabilityLine} className="mt-7 hidden md:block" />
+        <AvailabilityLine text={profile.availabilityLine} className="mt-7 hidden md:inline-flex" />
       </div>
 
       <div>
